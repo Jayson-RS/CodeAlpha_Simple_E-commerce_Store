@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>🎉 Order Successful!</h2>
+    <p>Thank you for your purchase, <strong>{{ user.username }}</strong>!</p>
+    <p>Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+
+    <h3>Order Summary</h3>
+    <ul>
+        {% for item in order.orderitem_set.all %}
+            <li>{{ item.quantity }} × {{ item.product.name }} — ₹{{ item.subtotal }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>Total Paid:</strong> ₹{{ order.total_amount }}</p>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'product_list' %}" style="text-decoration:none; padding:10px 15px; background:#007bff; color:white; border-radius:5px;">🛍 Continue Shopping</a>
+    </div>
+{% endblock %}

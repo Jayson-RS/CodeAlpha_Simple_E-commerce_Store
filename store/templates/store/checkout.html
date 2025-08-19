@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Checkout</h2>
+    <p>Review your order, then place it.</p>
+    
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <h3>Total: ₹{{ total }}</h3>
+    
+    <form method="post" style="margin-top:12px;">
+        {% csrf_token %}
+        <button type="submit">Place Order</button>
+    </form>
+    
+    <a href="{% url 'cart' %}">Back to Cart</a>
+{% endblock %}
